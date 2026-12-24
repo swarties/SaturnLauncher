@@ -241,6 +241,7 @@ Most launchers today are aesthetically unpleasing, filled with ads, and too bloa
 >  In addition, AI assisted changes were thoroughly tested by active maintainers to ensure they would not induce any issues or security risks.
 
 
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
 
 
