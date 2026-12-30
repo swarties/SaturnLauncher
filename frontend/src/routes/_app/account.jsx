@@ -176,11 +176,11 @@ function AccountPage() {
   };
 
   return (
-    <div className="flex h-full w-full items-center justify-center p-6">
-      <div className="flex h-[85vh] w-full max-w-6xl items-stretch gap-5">
-        <div className="flex min-h-0 flex-1 flex-col gap-3">
+    <div className="flex h-full min-h-0 w-full items-center justify-center overflow-hidden p-6">
+      <div className="flex h-full max-h-[85vh] min-h-0 w-full max-w-6xl min-w-0 flex-col gap-5 md:flex-row md:items-stretch">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
           {showArrows && <CarouselArrow direction="up" onClick={goPrev} />}
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-md border-2 border-(--surface-border)">
+          <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden rounded-md border-2 border-(--surface-border)">
             {loading && !accounts.length ? (
               <div className="flex h-full items-center justify-center p-8">
                 <p className="text-muted-foreground text-sm font-thin">
@@ -319,7 +319,7 @@ function AccountCard({
   const busy = switching || deleting;
 
   return (
-    <div className="relative flex h-full flex-col p-8">
+    <div className="relative flex h-full min-h-0 flex-col overflow-x-hidden overflow-y-auto p-8">
       <button
         type="button"
         onClick={onSwitch}
@@ -335,8 +335,8 @@ function AccountCard({
         {isActive ? 'Selected' : switching ? 'Switching...' : 'Select'}
       </button>
 
-      <div className="mt-10 flex h-full w-full flex-col gap-6">
-        <div className="flex items-center gap-6">
+      <div className="mt-10 flex min-h-0 w-full flex-1 flex-col gap-6">
+        <div className="flex shrink-0 items-center gap-6">
           <CachedImage
             src={`https://mc-heads.net/avatar/${account.uuid}/128`}
             alt=""
@@ -374,22 +374,22 @@ function AccountCard({
           </div>
         </div>
 
-        <div className="flex min-h-0 flex-1 items-center justify-center py-4">
+        <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden py-4">
           <CachedImage
             src={`https://render.crafty.gg/3d/full/${account.username}?width=300&height=360&x=30&z=50`}
             alt=""
             draggable={false}
-            className="h-full max-h-75 w-auto object-contain drop-shadow-xl"
+            className="h-full max-h-75 w-auto max-w-full object-contain drop-shadow-xl"
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-3 border-t border-(--divider) pt-6 sm:grid-cols-2">
+        <div className="grid shrink-0 grid-cols-1 gap-3 border-t border-(--divider) pt-6 sm:grid-cols-2">
           <Button
             variant="outline"
             onClick={() =>
               openExternalURL('https://www.minecraft.net/en-us/msaprofile')
             }
-            className="flex h-12 items-center justify-center gap-2 rounded-lg border-(--chip-border) bg-(--chip-bg) px-6 font-thin text-(--chip-fg) hover:border-(--chip-border-hover) hover:bg-(--chip-bg-hover) hover:text-(--chip-fg-hover)"
+            className="flex h-auto min-h-12 items-center justify-center gap-2 rounded-lg border-(--chip-border) bg-(--chip-bg) px-4 py-2 text-center font-thin text-(--chip-fg) hover:border-(--chip-border-hover) hover:bg-(--chip-bg-hover) hover:text-(--chip-fg-hover)"
           >
             Manage on minecraft.net
             <ExternalLink
@@ -401,7 +401,7 @@ function AccountCard({
             variant="outline"
             onClick={onDelete}
             disabled={busy}
-            className="flex h-12 items-center justify-center gap-2 rounded-lg border-(--danger-border) bg-(--danger-bg) px-6 font-thin text-(--danger-fg) hover:border-(--danger-border-hover) hover:bg-(--danger-bg-hover) hover:text-(--danger-fg-hover) disabled:pointer-events-none disabled:opacity-40"
+            className="flex h-auto min-h-12 items-center justify-center gap-2 rounded-lg border-(--danger-border) bg-(--danger-bg) px-4 py-2 text-center font-thin text-(--danger-fg) hover:border-(--danger-border-hover) hover:bg-(--danger-bg-hover) hover:text-(--danger-fg-hover) disabled:pointer-events-none disabled:opacity-40"
           >
             {deleting ? 'Deleting...' : isActive ? 'Log Out' : 'Delete Account'}
             <LogOut className="size-4 shrink-0" aria-hidden="true" />
@@ -600,8 +600,8 @@ function SkinManager({ username, uuid }) {
   };
 
   return (
-    <div className="flex flex-1 flex-col rounded-md border-2 border-(--surface-border) p-8">
-      <div className="mb-6">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-md border-2 border-(--surface-border) p-8">
+      <div className="mb-6 shrink-0">
         <h2 className="text-foreground text-lg font-extralight tracking-tight">
           Skin Manager
         </h2>
@@ -610,13 +610,13 @@ function SkinManager({ username, uuid }) {
         </p>
       </div>
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-6">
-        <div className="flex min-h-[300px] w-full flex-1 items-center justify-center rounded-md border border-(--hairline) bg-(--surface-active)/30 p-6">
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto">
+        <div className="flex min-h-40 w-full flex-1 items-center justify-center overflow-hidden rounded-md border border-(--hairline) bg-(--surface-active)/30 p-6">
           {preview ? (
             <img
               src={preview}
               alt="Skin Preview"
-              className="h-full max-h-[40vh] w-auto rounded object-contain drop-shadow-xl [image-rendering:pixelated]"
+              className="h-full max-h-[40vh] w-auto max-w-full rounded object-contain drop-shadow-xl [image-rendering:pixelated]"
             />
           ) : (
             <p className="text-muted-foreground/60 text-sm font-thin">
@@ -663,7 +663,7 @@ function SkinManager({ username, uuid }) {
         </div>
       </div>
 
-      <div className="mt-6 flex items-end justify-between gap-6 border-t border-(--divider) pt-6">
+      <div className="mt-6 flex shrink-0 flex-wrap items-end justify-between gap-6 border-t border-(--divider) pt-6">
         <div className="flex flex-col gap-2">
           <span className="text-muted-foreground text-xs font-thin tracking-[0.2em] uppercase">
             Variant

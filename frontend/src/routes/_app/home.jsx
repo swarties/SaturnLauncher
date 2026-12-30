@@ -115,11 +115,11 @@ function HomePage() {
   }, []);
 
   return (
-    <div className="grid h-full w-full grid-cols-[70fr_30fr] gap-5 p-6">
+    <div className="grid h-full min-h-0 w-full grid-cols-[minmax(0,70fr)_minmax(0,30fr)] gap-5 overflow-hidden p-6">
       {/* LEFT COLUMN */}
-      <div className="grid h-full w-full grid-rows-[65fr_35fr] gap-y-5">
+      <div className="grid h-full min-h-0 w-full min-w-0 grid-rows-[minmax(0,65fr)_minmax(0,35fr)] gap-y-5">
         {/* Hero card */}
-        <div className="relative flex h-full w-full flex-col items-center justify-center gap-10 rounded-md border-2 border-(--surface-border) px-6">
+        <div className="relative flex h-full min-h-0 w-full min-w-0 flex-col items-center justify-center gap-10 overflow-hidden rounded-md border-2 border-(--surface-border) px-6">
           {/* Top-left greeting */}
           <div className="absolute top-6 left-6 flex flex-col items-start gap-1">
             <p className="text-muted-foreground text-sm font-thin tracking-[0.2em] uppercase">
@@ -254,7 +254,7 @@ function HomePage() {
           <LaunchErrorDialog uuid={uuid} />
         </div>
 
-        <div className="flex min-h-0 flex-col rounded-md border-2 border-(--surface-border) p-6">
+        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-md border-2 border-(--surface-border) p-6">
           <WorldSelector
             uuid={uuid}
             instanceVersion={selectedInstance?.version}
@@ -265,9 +265,9 @@ function HomePage() {
         </div>
       </div>
 
-      <div className="grid h-full w-full grid-rows-[auto_1fr] gap-y-5">
+      <div className="grid h-full min-h-0 w-full min-w-0 grid-rows-[auto_minmax(0,1fr)] gap-y-5">
         {/* Player Pane */}
-        <div className="@container flex w-full items-stretch gap-4 rounded-md border-2 border-(--surface-border) p-6">
+        <div className="@container flex w-full min-w-0 items-stretch gap-4 overflow-hidden rounded-md border-2 border-(--surface-border) p-6">
           <div className="flex min-w-0 flex-1 flex-col items-start justify-center gap-1">
             <p className="text-muted-foreground text-sm font-thin tracking-[0.2em] uppercase">
               Player Pane
@@ -310,7 +310,7 @@ function HomePage() {
         </div>
 
         {/* Instance selector */}
-        <div className="flex min-h-0 flex-col rounded-md border-2 border-(--surface-border) p-6">
+        <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-md border-2 border-(--surface-border) p-6">
           <InstanceSelector onSelectionChange={setSelectedInstance} />
         </div>
       </div>
@@ -548,7 +548,7 @@ function WorldSelector({
   }, [uuid]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
       <div className="mb-4 flex shrink-0 items-center justify-between">
         <p className="text-muted-foreground text-sm font-thin tracking-[0.2em]">
           Select World
